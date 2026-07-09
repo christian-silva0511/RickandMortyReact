@@ -1,16 +1,58 @@
-# React + Vite
+# Rick and Morty React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicação React desenvolvida com Vite para buscar personagens da API Rick and Morty.
 
-Currently, two official plugins are available:
+## Visão geral
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Este projeto permite consultar personagens pelo número de ID e exibir os dados retornados pela API, como:
 
-## React Compiler
+- imagem
+- nome
+- status
+- espécie
+- gênero
+- ID
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Deploy
 
-## Expanding the Oxlint configuration
+A aplicação está disponível em:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+<a href="https://rickand-morty-react-pi.vercel.app/" target="_blank" rel="noreferrer">https://rickand-morty-react-pi.vercel.app/</a>
+
+## Como usar
+
+1. Instale as dependências:
+
+```bash
+npm install
+```
+
+2. Inicie o servidor de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+3. Abra o endereço exibido pelo Vite no navegador.
+
+4. Digite um número entre 1 e 826 e clique em "Buscar".
+
+## Estrutura do projeto
+
+- `src/App.jsx`: componente principal com a lógica de busca
+- `src/components/Input/Input.jsx`: componente de campo de entrada
+- `src/components/Button/Button.jsx`: componente de botão reutilizável
+- `src/components/Card/Card.jsx`: componente que exibe os dados do personagem
+- `src/assets/`: imagens e recursos estáticos
+
+## Observações
+
+- O input deve receber um número válido entre 1 e 826.
+- Caso o personagem não seja encontrado, uma mensagem de aviso é exibida.
+
+## Tecnologias
+
+- React
+- Vite
+- JavaScript
+- CSS
