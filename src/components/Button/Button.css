@@ -1,0 +1,12 @@
+.primary{
+    background: var(--color-primary);
+    color: #fff;
+}
+.secundary{
+    background: var(--color-secondary);
+    color: #fff;
+}
+.danger{
+    background: var(--color-danger);
+    color: #fff;
+}

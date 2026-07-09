@@ -1,0 +1,78 @@
+
+@import url('index.css');
+
+header{
+    margin: 48px 0;
+}
+h2{
+    font-family: var(--font);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 32px;
+    color: var(--blue);
+    margin: 24px 0;
+}
+header .logo img{
+    max-width: 360px;
+    width: 100%;
+}
+.busca {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.busca input{
+    background: var(--background);
+    border: 3px solid var(--blue);
+    border-radius: 50px;
+    padding: 16px;
+    width: 300px;
+    color: var(--blue);
+}
+.busca button{
+    background: var(--blue);
+    color: var(--background);
+    border: 0;
+    border-radius: 50px;
+    padding: 16px 24px;
+    cursor: pointer;
+
+    &:hover{
+        background: var(--white);
+    }
+}
+.aviso{
+    font-family: var(--font);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    color: var(--red);
+    margin-top: 16px;
+}
+
+/* Responsividade  */
+
+@media (max-width: 600px){
+    #root{
+        flex-direction: column;
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 600px){
+    h2{
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 600px){
+    .busca {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px){
+    .busca input, .busca button{
+        width: auto;
+    }
+}

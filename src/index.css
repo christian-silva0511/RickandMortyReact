@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap');
+
+:root {
+/* Cores */
+  --background: #1D1B20;
+  --green: #BFDE42;
+  --blue: #42B4CA;
+  --white: #FFFFFF;
+  --red: #dc3939;
+
+/* Fonte */
+  --font: "Freckle Face", system-ui;
+}
+*{
+    margin: 0;
+    padding: 0;
+}
+#root{
+  display: flex;
+  max-width: 900px;
+  flex-direction: column;
+  text-align: center;
+  margin: auto;
+}
+
+body {
+  background: var(--background) url('./assets/background.png') fixed;
+  margin: 0;
+}

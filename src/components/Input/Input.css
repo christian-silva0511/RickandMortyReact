@@ -1,0 +1,8 @@
+input{
+    background: var(--background);
+    border: 3px solid var(--blue);
+    border-radius: 50px;
+    padding: 16px;
+    width: 300px;
+    color: var(--blue);
+}
