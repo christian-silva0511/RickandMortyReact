@@ -17,7 +17,7 @@ function App() {
   const [valorInput, setValorInput] = useState("")
   const [aviso, setAviso] = useState("")
 
-  async function adicionaPersonagem() {
+    async function adicionaPersonagem() {
     const endpoint = `https://rickandmortyapi.com/api/character/${valorInput}`
 
     try {
@@ -66,7 +66,7 @@ function App() {
         <div className="aviso">{aviso}</div>
       </header>
       <section id='resultado'>
-        {personagem.name && (
+        {personagem.name && ( // Se personagem.name tiver algum conteúdo, ele é considerado "true". Então é mostrado o Card
           <Card 
             image={personagem.image} 
             name={personagem.name} 
