@@ -25,5 +25,6 @@
 
 body {
   background: var(--background) url('./assets/background.png') fixed;
+  background-position: var(--bg-x, 0px) var(--bg-y, 0px);
   margin: 0;
 }
