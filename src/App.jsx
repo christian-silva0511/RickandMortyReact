@@ -1,11 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import Card from './components/Card/Card'
 import Input from './components/Input/Input'
 import logoImg from './assets/logo-Rick-and-Morty.png'
 import Button from './components/Button/Button'
 
+
 function App() {
+
+  useEffect(() => {
+    const temMouse = window.matchMedia(
+      '(hover: hover) and (pointer: fine)'
+    ).matches
+
+    if (!temMouse) return
+
+    function moverFundo(event) {
+      const x = (event.clientX / window.innerWidth - 0.5) * 3
+      const y = (event.clientY / window.innerHeight - 0.5) * 3
+
+      document.body.style.setProperty('--bg-x', `${x}px`)
+      document.body.style.setProperty('--bg-y', `${y}px`)
+    }
+
+    window.addEventListener('pointermove', moverFundo)
+
+    return () => window.removeEventListener('pointermove', moverFundo)
+  }, [])
+
+
   const [personagem, setPersonagem] = useState({
     image: '',
     name: '',
@@ -17,33 +40,32 @@ function App() {
   const [valorInput, setValorInput] = useState("")
   const [aviso, setAviso] = useState("")
 
-    async function adicionaPersonagem() {
-    const endpoint = `https://rickandmortyapi.com/api/character/${valorInput}`
+  async function adicionaPersonagem() {
+  const endpoint = `https://rickandmortyapi.com/api/character/${valorInput}`
 
-    try {
-      const res = await fetch(endpoint)
-      const data = await res.json()
+  try {
+    const res = await fetch(endpoint)
+    const data = await res.json()
 
-      if( valorInput === "" || valorInput < 1 || valorInput > 826 ){
-        setAviso('Digite um número válido de 1 à 826')
-        return
-      } else{
-        setAviso("")
-      }
-
-      setPersonagem({
-        image: data.image,
-        name: data.name,
-        id: data.id,
-        status: data.status,
-        gender: data.gender,
-        species: data.species,
-      })
-      console.log(data)
-    } catch (error) {
-      setAviso('Personagem não encontrado.')    
+    if( valorInput === "" || valorInput < 1 || valorInput > 826 ){
+      setAviso('Digite um número válido de 1 à 826')
+      return
+    } else{
+      setAviso("")
     }
+
+    setPersonagem({
+      image: data.image,
+      name: data.name,
+      id: data.id,
+      status: data.status,
+      gender: data.gender,
+      species: data.species,
+    })
+  } catch (error) {
+    setAviso('Personagem não encontrado.')    
   }
+}
 
   return (
     <>
