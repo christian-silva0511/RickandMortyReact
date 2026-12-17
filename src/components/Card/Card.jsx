@@ -1,7 +1,9 @@
 import './Card.css';
+import Button from '../Button/Button';
+import { useNavigate } from 'react-router-dom';
 
 function Card({image, name, status, species, gender, identificator, ...props}){
-
+    const navigate = useNavigate()
     return (
     <div className='card'>
       <div className='imagem'>
@@ -24,6 +26,12 @@ function Card({image, name, status, species, gender, identificator, ...props}){
         <div>
           <span>Número: </span>
           <span className='id item'>{identificator}</span>
+        </div>
+        <div>
+          <Button
+            label="Ver detalhes"
+            onClick={() => navigate(`/personagem/${identificator}`)}
+          />
         </div>
       </div>
     </div>

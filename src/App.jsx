@@ -4,10 +4,11 @@ import Card from './components/Card/Card'
 import Input from './components/Input/Input'
 import logoImg from './assets/logo-Rick-and-Morty.png'
 import Button from './components/Button/Button'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Detalhes from './pages/Detalhes'
 
 
 function App() {
-
   useEffect(() => {
     const temMouse = window.matchMedia(
       '(hover: hover) and (pointer: fine)'
@@ -68,7 +69,12 @@ function App() {
 }
 
   return (
-    <>
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
     <div className="container">
       <header>
         <div className="logo">
@@ -100,8 +106,12 @@ function App() {
         )}
       </section>
     </div>
-    
-    </>
+            </>
+          }
+        />
+        <Route path="/personagem/:id" element={<Detalhes />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
